@@ -16,7 +16,7 @@ const client = new ExtendedClient({
     presence: {
         activities: [
             {
-                name: ":rocket: Uploading files",
+                name: "🚀 Uploading files",
                 type: Discord.ActivityType.Custom
             }
         ],
