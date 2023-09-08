@@ -16,6 +16,7 @@ const emojis: { [key: string]: EmojiResolvable } = {
 }
 
 const main = {
+    domain: "wh.crystalcdn.com",
     owner: "853158265466257448" as Snowflake // williamharrison
 }
 

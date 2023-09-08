@@ -3,6 +3,8 @@ import { Snowflake } from "discord.js";
 import cap from "./cap";
 import fs from "fs";
 
+import { main } from "../config";
+
 export default function (userId: Snowflake): Response {
     if(!fs.existsSync(`uploads/${userId}`)) return {
         success: false,
@@ -16,7 +18,7 @@ export default function (userId: Snowflake): Response {
         response: "You do not have any uploads!"
     }
 
-    const fileList = files.map(file => `[${file}](https://disgd.wdh.gg/${userId}/${file})`).join("\n");
+    const fileList = files.map((file: any) => `[${file}](https://${main.domain}/${userId}/${file})`).join("\n");
 
     return {
         success: true,

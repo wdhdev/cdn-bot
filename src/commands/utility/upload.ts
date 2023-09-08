@@ -3,7 +3,7 @@ import ExtendedClient from "../../classes/ExtendedClient";
 import { Attachment, CommandInteraction } from "discord.js";
 
 import cap from "../../util/cap";
-import { emojis as emoji } from "../../config";
+import { emojis as emoji, main } from "../../config";
 import fs from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
@@ -41,7 +41,7 @@ const command: Command = {
                 .setColor(client.config_embeds.default)
                 .setDescription(`${emoji.tick} \`${cap(file.name, 500)}\` has been uploaded to the CDN!`)
                 .addFields (
-                    { name: "URL", value: `https://disgd.wdh.gg/${interaction.user.id}/${id}${fileExtension}` }
+                    { name: "URL", value: `https://${main.domain}/${interaction.user.id}/${id}${fileExtension}` }
                 )
 
             const buttons = new Discord.ActionRowBuilder()
@@ -49,7 +49,7 @@ const command: Command = {
                     new Discord.ButtonBuilder()
                         .setStyle(Discord.ButtonStyle.Link)
                         .setLabel("View")
-                        .setURL(`https://disgd.wdh.gg/${interaction.user.id}/${id}${fileExtension}`)
+                        .setURL(`https://${main.domain}/${interaction.user.id}/${id}${fileExtension}`)
                 )
 
             await interaction.editReply({ embeds: [uploaded], components: [buttons] });
