@@ -1,2 +1,4 @@
-# cdn-bot
+# CDN Bot
 Upload files from Discord.
+
+![Languages](https://skillicons.dev/icons?i=nodejs,ts,sentry)
