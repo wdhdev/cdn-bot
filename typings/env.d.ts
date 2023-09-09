@@ -4,6 +4,8 @@ declare global {
     namespace NodeJS {
         interface ProcessEnv {
             clientId: Snowflake;
+            clientSecret: string;
+            oauth_url: string;
             sentry_dsn: string;
             token: string;
         }

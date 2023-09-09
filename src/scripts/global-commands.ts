@@ -1,13 +1,14 @@
+import Command from "../classes/Command";
 import ExtendedClient from "../classes/ExtendedClient";
-import { REST, Routes } from "discord.js";
 
 import fs from "fs";
 import { getDirs } from "../util/functions";
+import { REST, Routes } from "discord.js";
 
 require("dotenv").config();
 
 export default async function (client: ExtendedClient) {
-    const commands: any[] = [];
+    const commands: Command[] = [];
 
     const rest = new REST({ version: "9" }).setToken(process.env.token);
 

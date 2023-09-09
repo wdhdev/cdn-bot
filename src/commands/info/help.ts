@@ -2,7 +2,7 @@ import Command from "../../classes/Command";
 import ExtendedClient from "../../classes/ExtendedClient";
 import { CommandInteraction } from "discord.js";
 
-import { emojis as emoji } from "../../config";
+import { emojis as emoji, main } from "../../config";
 import fs from "fs";
 import { getDirs } from "../../util/functions";
 
@@ -86,11 +86,17 @@ const command: Command = {
                 .setDescription(cmds.sort().join("\n"))
                 .setTimestamp()
 
-            const command = client.commands.get(cmd);
+            const buttons = new Discord.ActionRowBuilder()
+                .addComponents (
+                    new Discord.ButtonBuilder()
+                        .setStyle(Discord.ButtonStyle.Link)
+                        .setLabel("Dashboard")
+                        .setURL(`https://${main.domain}`)
+                )
 
-            if(command) {
-                if(!command.enabled) return await interaction.editReply({ embeds: [help] });
+            const command: Command = client.commands.get(cmd);
 
+            if(command && command.enabled) {
                 const description = command.description ?? "N/A";
                 const botPermissions = command.botPermissions.length ? `\`${command.botPermissions.join("\`, \`")}\`` : "N/A";
 
@@ -107,7 +113,7 @@ const command: Command = {
                 return;
             }
 
-            await interaction.editReply({ embeds: [help] });
+            await interaction.editReply({ embeds: [help], components: [buttons] });
         } catch(err) {
             client.logCommandError(err, interaction, Discord);
         }

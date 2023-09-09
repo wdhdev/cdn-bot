@@ -18,15 +18,17 @@ export default function (userId: Snowflake): Response {
         response: "You do not have any uploads!"
     }
 
-    const fileList = files.map((file: any) => `[${file}](https://${main.domain}/${userId}/${file})`).join("\n");
-
     return {
         success: true,
-        response: cap(fileList, 2000)
+        response: cap(files.map((file: any) => `[${file}](https://${main.domain}/${userId}/${file})`).join("\n"), 2000),
+        html: `<ul class="list-disc text-left">${files.map((file: any) => `<li><a class="text-blue-500 hover:text-blue-600" href="/${userId}/${file}">${file}</a></li>`).join("")}</ul>`,
+        json: files
     }
 }
 
 type Response = {
     success: boolean;
     response: string;
+    html?: string;
+    json?: string[];
 }

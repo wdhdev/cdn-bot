@@ -3,6 +3,7 @@ import ExtendedClient from "../../classes/ExtendedClient";
 import { CommandInteraction } from "discord.js";
 
 const bot = require("../../../package.json");
+import { main } from "../../config";
 
 const command: Command = {
     name: "bot",
@@ -24,7 +25,15 @@ const command: Command = {
                     { name: "🟢 Online Since", value: `<t:${(Date.now() - client.uptime).toString().slice(0, -3)}:f>`, inline: true }
                 )
 
-            await interaction.editReply({ embeds: [info] });
+            const buttons = new Discord.ActionRowBuilder()
+                .addComponents (
+                    new Discord.ButtonBuilder()
+                        .setStyle(Discord.ButtonStyle.Link)
+                        .setLabel("Dashboard")
+                        .setURL(`https://${main.domain}`)
+                )
+
+            await interaction.editReply({ embeds: [info], components: [buttons] });
         } catch(err) {
             client.logCommandError(err, interaction, Discord);
         }
