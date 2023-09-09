@@ -3,7 +3,7 @@ import ExtendedClient from "../../classes/ExtendedClient";
 import { CommandInteraction } from "discord.js";
 
 import deleteUpload from "../../util/deleteUpload";
-import { emojis as emoji } from "../../config";
+import { emojis as emoji, main } from "../../config";
 
 const command: Command = {
     name: "delete",
@@ -23,7 +23,7 @@ const command: Command = {
     ephemeral: false,
     async execute(interaction: CommandInteraction, client: ExtendedClient & any, Discord: any) {
         try {
-            const file = interaction.options.get("file").value as string;
+            let file = (interaction.options.get("file").value as string).replace(`https://${main.domain}/${interaction.user.id}/`, "");
 
             const res = deleteUpload(interaction.user.id, file);
 
