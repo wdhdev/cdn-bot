@@ -22,5 +22,5 @@ export default async (req: Request & SessionData, res: Response) => {
     const user: any = req.session.user;
     const uploads = getUploads(user.id);
 
-    res.render("dashboard", { user, uploads: uploads.html });
+    res.render("dashboard", { user, uploads: uploads });
 }
