@@ -23,10 +23,10 @@
 
         <h3 class="font-semibold text-2xl">Your Uploads</h3>
 
-        <% if(uploads.response) { %>
+        <% if(!uploads.success) { %>
             <p class="text-gray-400">You have not uploaded any files.</p>
         <% } else { %>
-            <%- uploads %>
+            <%- uploads.html %>
         <% } %>
 
         <footer class="mt-8">
