@@ -21,7 +21,7 @@ export default function (userId: Snowflake): Response {
     return {
         success: true,
         response: cap(files.map((file: any) => `[${file}](https://${main.domain}/${userId}/${file})`).join("\n"), 2000),
-        html: `<ul class="list-disc text-left">${files.map((file: any) => `<li><a class="text-blue-500 hover:text-blue-600" href="/${userId}/${file}">${file}</a></li>`).join("")}</ul>`,
+        html: `<ul class="mt-2">${files.map((file: any) => `<li><a class="text-blue-500 hover:text-blue-600" href="/${userId}/${file}">${file}</a></li>`).join("")}</ul>`,
         json: files
     }
 }
