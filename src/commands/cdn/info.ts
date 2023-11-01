@@ -46,7 +46,7 @@ const command: Command = {
 
             const data = require(`../../../data/${interaction.user.id}/${file}.json`);
 
-            const uploaded = (Number((BigInt(data.id) >> 22n) + 1420070400000n) / 1000).toString().slice(0, -4);
+            const uploaded = (Number((BigInt(data.id) >> 22n) + 1420070400000n) / 1000).toString().slice(0, -3);
 
             const info = new Discord.EmbedBuilder()
                 .setColor(client.config_embeds.default)
