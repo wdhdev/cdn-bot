@@ -2,7 +2,7 @@ import Command from "../../classes/Command";
 import ExtendedClient from "../../classes/ExtendedClient";
 import { CommandInteraction } from "discord.js";
 
-import deleteUpload from "../../util/deleteUpload";
+import deleteUpload from "../../util/delete";
 import { emojis as emoji, main } from "../../config";
 
 const command: Command = {
@@ -25,7 +25,7 @@ const command: Command = {
         try {
             let file = (interaction.options.get("file").value as string).replace(`https://${main.domain}/${interaction.user.id}/`, "");
 
-            const res = deleteUpload(interaction.user.id, file);
+            const res = await deleteUpload(interaction.user.id, file);
 
             if(!res.success) {
                 const error = new Discord.EmbedBuilder()

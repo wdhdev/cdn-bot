@@ -39,7 +39,7 @@ const command: Command = {
 
             const uploaded = new Discord.EmbedBuilder()
                 .setColor(client.config_embeds.default)
-                .setDescription(`${emoji.tick} \`${cap(file.name, 500)}\` has been uploaded to the CDN!`)
+                .setDescription(`${emoji.tick} Your file has been uploaded to the CDN as \`${fileName}\`!`)
 
             const buttons = new Discord.ActionRowBuilder()
                 .addComponents (

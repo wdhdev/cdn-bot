@@ -3,8 +3,10 @@ import ExtendedClient from "../../classes/ExtendedClient";
 import { CommandInteraction } from "discord.js";
 
 import cap from "../../util/cap";
-import { emojis as emoji } from "../../config";
+import { emojis as emoji, main } from "../../config";
 import fs from "fs";
+
+import Upload from "../../models/Upload";
 
 const command: Command = {
     name: "info",
@@ -24,7 +26,7 @@ const command: Command = {
     ephemeral: true,
     async execute(interaction: CommandInteraction, client: ExtendedClient & any, Discord: any) {
         try {
-            const file = interaction.options.get("file").value as string;
+            const file = (interaction.options.get("file").value as string).replace(`https://${main.domain}/${interaction.user.id}/`, "");
 
             if(!fs.existsSync(`uploads/${interaction.user.id}/${file}`)) {
                 const error = new Discord.EmbedBuilder()
@@ -35,26 +37,16 @@ const command: Command = {
                 return;
             }
 
-            if(!fs.existsSync(`data/${interaction.user.id}/${file}.json`)) {
-                const error = new Discord.EmbedBuilder()
-                    .setColor(client.config_embeds.error)
-                    .setDescription(`${emoji.cross} There is no data about that file!`)
-
-                await interaction.editReply({ embeds: [error] });
-                return;
-            }
-
-            const data = require(`../../../data/${interaction.user.id}/${file}.json`);
-
-            const uploaded = (Number((BigInt(data.id) >> 22n) + 1420070400000n) / 1000).toString().slice(0, -3);
+            const data = (await Upload.findOne({ user: interaction.user.id, name: file }));
 
             const info = new Discord.EmbedBuilder()
                 .setColor(client.config_embeds.default)
                 .setTitle(file)
                 .addFields (
-                    { name: "Original Name", value: cap(data.name, 1000), inline: true },
-                    { name: "File Size", value: formatBytes(data.size), inline: true },
-                    { name: "Uploaded", value: `<t:${uploaded}:R>`, inline: true }
+                    { name: "Original Name", value: `\`${cap(data.file.name, 1000)}\``, inline: true },
+                    { name: "Content Type", value: data.file.contentType || "*Unknown*", inline: true },
+                    { name: "Size", value: formatBytes(data.file.size), inline: true },
+                    { name: "Uploaded", value: `<t:${data.timestamp.toString().slice(0, -3)}:R>`, inline: true }
                 )
 
             await interaction.editReply({ embeds: [info] });
