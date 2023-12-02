@@ -5,7 +5,7 @@ import Command from "../../classes/Command";
 
 import { emojis as emoji } from "../../config";
 
-export = async (client: ExtendedClient, Discord: any, interaction: CommandInteraction) => {
+export = async (client: ExtendedClient, Discord: typeof import("discord.js"), interaction: CommandInteraction) => {
     try {
         const command: Command = client.commands.get(interaction.commandName);
 

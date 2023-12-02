@@ -21,7 +21,7 @@ const command: Command = {
     enabled: true,
     deferReply: true,
     ephemeral: false,
-    async execute(interaction: CommandInteraction, client: ExtendedClient & any, Discord: any) {
+    async execute(interaction: CommandInteraction, client: ExtendedClient, Discord: typeof import("discord.js")) {
         try {
             let file = (interaction.options.get("file").value as string).replace(`https://${main.domain}/${interaction.user.id}/`, "");
 

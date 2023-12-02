@@ -25,7 +25,7 @@ const command: Command = {
     enabled: true,
     deferReply: true,
     ephemeral: false,
-    async execute(interaction: CommandInteraction, client: ExtendedClient & any, Discord: any) {
+    async execute(interaction: CommandInteraction, client: ExtendedClient, Discord: typeof import("discord.js")) {
         try {
             const file: Attachment = interaction.options.get("file").attachment;
 
@@ -41,7 +41,7 @@ const command: Command = {
                 .setColor(client.config_embeds.default)
                 .setDescription(`${emoji.tick} Your file has been uploaded to the CDN as \`${fileName}\`!`)
 
-            const buttons = new Discord.ActionRowBuilder()
+            const buttons: any = new Discord.ActionRowBuilder()
                 .addComponents (
                     new Discord.ButtonBuilder()
                         .setStyle(Discord.ButtonStyle.Link)
