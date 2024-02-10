@@ -12,7 +12,7 @@ const command: Command = {
     botPermissions: [],
     enabled: true,
     deferReply: false,
-    ephemeral: false,
+    ephemeral: true,
     async execute(interaction: CommandInteraction, client: ExtendedClient, Discord: typeof import("discord.js")) {
         try {
             const botLatency = Date.now() - interaction.createdTimestamp;
@@ -44,7 +44,7 @@ const command: Command = {
                     { name: "API Latency", value: apiLatencyValue, inline: true }
                 )
 
-            await interaction.reply({ embeds: [ping] });
+            await interaction.reply({ embeds: [ping], ephemeral: true });
         } catch(err) {
             client.logCommandError(err, interaction, Discord);
         }
