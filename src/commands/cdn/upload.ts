@@ -65,7 +65,7 @@ const command: Command = {
                         .setURL(`https://${main.domain}/${interaction.user.id}/${fileName}`)
                 )
 
-            await interaction.editReply({ embeds: [uploaded], components: [buttons] });
+            await interaction.reply({ embeds: [uploaded], components: [buttons] });
         } catch(err) {
             client.logCommandError(err, interaction, Discord);
         }
