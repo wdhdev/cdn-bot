@@ -2,12 +2,13 @@ import Command from "../../classes/Command";
 import ExtendedClient from "../../classes/ExtendedClient";
 import { Attachment, CommandInteraction } from "discord.js";
 
-import cap from "../../util/cap";
+import axios from "axios";
 import { emojis as emoji, main } from "../../config";
 import fs from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
-import upload from "../../util/upload";
+
+import Upload from "../../models/Upload";
 
 const command: Command = {
     name: "upload",
@@ -35,7 +36,22 @@ const command: Command = {
 
             fs.mkdirSync(`uploads/${interaction.user.id}`, { recursive: true });
 
-            await upload(file, interaction.user.id, fileName);
+            const response = await axios.get(file.url, { responseType: "stream" });
+            const writer = fs.createWriteStream(`uploads/${interaction.user.id}/${fileName}`);
+
+            await response.data.pipe(writer);
+
+            await new Upload({
+                user: interaction.user.id,
+                name: fileName,
+                timestamp: Date.now(),
+                file: file
+            }).save()
+
+            await new Promise((resolve, reject) => {
+                writer.on("finish", resolve);
+                writer.on("error", reject);
+            })
 
             const uploaded = new Discord.EmbedBuilder()
                 .setColor(client.config_embeds.default)
