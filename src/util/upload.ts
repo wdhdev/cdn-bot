@@ -18,8 +18,9 @@ export default async function (file: Attachment, userId: Snowflake, fileName: st
         file: file
     }).save()
 
-    return new Promise((resolve, reject) => {
-        writer.on("finish", resolve);
-        writer.on("error", reject);
-    })
+    // return new Promise((resolve, reject) => {
+    //     writer.on("finish", resolve);
+    //     writer.on("error", reject);
+    // })
+    return true;
 }
