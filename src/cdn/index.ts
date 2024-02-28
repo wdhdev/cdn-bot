@@ -11,7 +11,7 @@ export default async () => {
     const app = express();
 
     require("dotenv").config();
-    const port = 80;
+    const port = process.env.cdn_port || 80;
 
     Sentry.init({
         dsn: process.env.sentry_dsn,
